@@ -57,6 +57,32 @@ export default function App() {
       <Gallery />
       <ScratchReveal />
       <Countdown />
+      
+      {/* RSVP / Share Floating Button */}
+      <div className="fixed bottom-6 right-6 z-[60] md:bottom-10 md:right-10 flex flex-col gap-3">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => {
+            if (navigator.share) {
+              navigator.share({
+                title: 'Nayan & Pratiksha Engagement',
+                text: 'You are cordially invited to celebrate the engagement of Nayan and Pratiksha!',
+                url: window.location.href
+              }).catch(console.error);
+            } else {
+              navigator.clipboard.writeText(window.location.href);
+              alert('Invitation link copied to clipboard!');
+            }
+          }}
+          className="bg-brand-gold text-white p-4 rounded-full shadow-2xl flex items-center justify-center group"
+          title="Share Invitation"
+        >
+          <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 whitespace-nowrap px-0 group-hover:px-2 font-medium">Share Invite</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-share-2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        </motion.button>
+      </div>
+
       <Timeline />
       <Venue />
 

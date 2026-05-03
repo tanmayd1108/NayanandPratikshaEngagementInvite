@@ -1,0 +1,8 @@
+{
+  "name": "Nayan & Pratiksha Engagement Invitation",
+  "description": "An elegant, interactive engagement invitation for Nayan Dawande and Pratiksha Deshmukh. Featuring a countdown, gallery, and interactive scratch-to-reveal save the date.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

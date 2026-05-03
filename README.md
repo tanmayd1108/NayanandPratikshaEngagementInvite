@@ -1,11 +1,31 @@
-<div align="center">
+# Nayan & Pratiksha Engagement Invitation
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A modern, elegant, and interactive engagement invitation website.
 
-  <h1>Built with AI Studio</h2>
+## 🚀 Deployment on Vercel
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+This project is optimized for Vercel. To deploy:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. **Connect to GitHub/GitLab/Bitbucket** or upload your project files.
+2. In the Vercel dashboard, select **Vite** as the framework (it should be auto-detected).
+3. The build command should be `npm run build` and the output directory should be `dist`.
+4. Click **Deploy**.
 
-</div>
+### Fixing the 404 Error
+We have added a `vercel.json` file to handle single-page application (SPA) routing. This ensures that refreshing the page or visiting sub-routes works correctly without showing a "404 Not Found" error.
+
+## ✨ Features
+- **Hero Monogram**: Beautifully animated initials.
+- **Gallery**: A smooth journey through memories with a Polaroid-style carousel.
+- **Countdown**: Real-time countdown to the big day.
+- **Scratch Reveal**: Interactive "Save the Date" feature.
+- **Venue**: Integrated Google Maps for easy navigation.
+- **Timeline**: Animated journey of the love story.
+
+## 🛠️ Tech Stack
+- React 19
+- Vite
+- Tailwind CSS 4
+- Motion (Framer Motion)
+- Lucide React Icons
+- Canvas Confetti

@@ -4,7 +4,7 @@ import { X, Sparkles } from 'lucide-react';
 
 const memories = [
   {
-    src: "/1.png",
+    src: "1.png",
     caption: "Our First Meet 💕",
     rotation: -6,
     x: "-18%",
@@ -12,7 +12,7 @@ const memories = [
     tapeColor: "rgba(212, 175, 55, 0.3)"
   },
   {
-    src: "/2.png",
+    src: "2.png",
     caption: "Forever Begins 💫",
     rotation: 4,
     x: "12%",
@@ -20,7 +20,7 @@ const memories = [
     tapeColor: "rgba(255, 182, 193, 0.4)"
   },
   {
-    src: "/3.png",
+    src: "3.png",
     caption: "Together Always ❤️",
     rotation: -2,
     x: "8%",
@@ -28,7 +28,7 @@ const memories = [
     tapeColor: "rgba(173, 216, 230, 0.3)"
   },
   {
-    src: "/4.png",
+    src: "4.png",
     caption: "Timeless Love ✨",
     rotation: 3,
     x: "-5%",
@@ -39,14 +39,12 @@ const memories = [
 
 export const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({});
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    memories.forEach((m) => {
-      const img = new Image();
-      img.src = m.src;
-    });
-  }, []);
+  const handleImageLoad = (index: number) => {
+    setLoadedImages(prev => ({ ...prev, [index]: true }));
+  };
 
   return (
     <section className="py-24 px-4 bg-brand-blush/20 relative overflow-hidden min-h-[600px]" ref={containerRef}>
@@ -99,10 +97,16 @@ export const Gallery = () => {
 
                   <div className="bg-white p-4 pb-16 shadow-xl rounded-sm ring-1 ring-black/5 flex flex-col items-center w-64 md:w-72">
                     <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100 rounded-[1px]">
+                      {!loadedImages[i] && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-neutral-200 animate-pulse">
+                           <div className="w-8 h-8 rounded-full border-2 border-brand-gold/30 border-t-brand-gold animate-spin"></div>
+                        </div>
+                      )}
                       <img 
                         src={memory.src} 
                         alt={memory.caption}
-                        className="w-full h-full object-cover filter contrast-[1.05] brightness-[1.1] saturate-[0.8] sepia-[0.1]"
+                        onLoad={() => handleImageLoad(i)}
+                        className={`w-full h-full object-cover filter contrast-[1.05] brightness-[1.1] saturate-[0.8] sepia-[0.1] transition-opacity duration-700 ${loadedImages[i] ? 'opacity-100' : 'opacity-0'}`}
                       />
                       <div className="absolute inset-0 shadow-[inset_0_0_60px_rgba(0,0,0,0.1)] pointer-events-none"></div>
                       

@@ -1,14 +1,8 @@
 {
   "version": 2,
-  "framework": "vite",
-  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/(.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|js|css|json|woff|woff2))$",
-      "destination": "/$1"
-    },
-    {
-      "source": "/(.*)",
+      "source": "/((?!.*\\.).*)",
       "destination": "/index.html"
     }
   ]
